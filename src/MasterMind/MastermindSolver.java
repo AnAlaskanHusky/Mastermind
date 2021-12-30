@@ -1,5 +1,7 @@
 package MasterMind;
 
+import MasterMindMath.*; 
+
 public class MastermindSolver {
 	private static void boardCheck(LibraryOfPossibilities data, int numOfColors) {
 		int sum; 
@@ -33,7 +35,20 @@ public class MastermindSolver {
 		LibraryOfPossibilities data = new LibraryOfPossibilities();
 		
 		int boardSize = 8; 
-		int numOfColors = 8; 
+		int numOfColors = 8;
+		
+		/*
+		int numberBase = 6; 
+		int number = (int) (2015538*Math.random()); 
+		int[] vector = MasterMindMath.BaseChange.changeBase(numberBase, boardSize, number);
+		vector = MasterMindMath.BaseChange.changeBaseInput(numberBase, boardSize, number, vector); 
+		int number2 = MasterMindMath.BaseChange.baseToDecimal(numberBase, vector);
+		
+		System.out.println("Input Number: " + number); 
+		MasterMindMath.Vectors.showVector(vector);
+		System.out.print(" | " + number2);
+		*/
+		
 		data.initialize(boardSize,numOfColors); 
 		//boardCheck(data,numOfColors);
 		/*

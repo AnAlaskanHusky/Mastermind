@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 public class LibraryOfPossibilities {
 	private int[][] board;
+	private int boardLength; 
 	private boolean[] possibleCandidates; 
 	private int numOfColors = 0; 
 	private int[] currentGuess; 
@@ -95,6 +96,34 @@ public class LibraryOfPossibilities {
 		return inputBoard; 
 	}
 	
+	private void fillBoardWithBaseChange() {
+		//int numberBase = numOfColors; 		 
+		int[] vector; 
+		for (int i = 0; i < boardPossibilities; i++) {
+			
+			
+			vector = MasterMindMath.BaseChange.
+					changeBaseInput(numOfColors, boardLength, i, board[i]); 
+			//MasterMindMath.Vectors.showVector(board[i]);
+			for(int j = 0; j < vector.length; j++) {				
+				board[i][j] = vector[j] + 1; 
+			}
+			 
+			
+			/*
+			vector = MasterMindMath.BaseChange.
+					changeBaseInput(numOfColors, places, i, board[i]);
+			MasterMindMath.Vectors.showVector(vector);
+			for(int j = 0; j < places; j++) {
+				board[i][j] = vector[j] + 1; 
+			}
+			*/
+			
+		}
+		
+		
+	}
+	
 	public int[][] getBoard(){
 		return board; 
 	}
@@ -105,12 +134,19 @@ public class LibraryOfPossibilities {
 		int numOfRows = (int) Math.pow(numOfColors, boardSize);
 		boardPossibilities = numOfRows; 
 		int numOfCols = boardSize;
+		boardLength = boardSize; 
+		long startTime = System.currentTimeMillis();
 		board = new int[numOfRows][numOfCols]; 
-		 
+		long endTime = System.currentTimeMillis();
+		System.out.println(" "); 
+		System.out.println("Duration to create Matrix: " + (endTime - startTime)); 
 		
 		int[] rowData = new int[numOfCols];
-		fillBoard(0, numOfRows, 0, rowData); 
-		
+		startTime = System.currentTimeMillis();
+		fillBoard(0, numOfRows, 0, rowData);
+		//fillBoardWithBaseChange();
+		endTime = System.currentTimeMillis();
+		System.out.println("Duration to Fill Board: " + (endTime - startTime)); 
 		
 		
 		possibleCandidates = new boolean[numOfRows];
