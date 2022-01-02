@@ -1,6 +1,7 @@
 package MasterMind;
 
 import MasterMindMath.*; 
+import java.util.Scanner;
 
 public class MastermindSolver {
 	private static void boardCheck(LibraryOfPossibilities data, int numOfColors) {
@@ -34,8 +35,14 @@ public class MastermindSolver {
 	public static void main(String[] args) {
 		LibraryOfPossibilities data = new LibraryOfPossibilities();
 		
-		int boardSize = 8; 
-		int numOfColors = 8;
+		Scanner boardInfo = new Scanner(System.in);  // Create a Scanner object
+		System.out.println(" ");
+	    System.out.println("Enter Number of Board Slots: ");
+		
+		int boardSize = boardInfo.nextInt(); 
+		
+	    System.out.println("Enter Number of Colors: ");
+		int numOfColors = boardInfo.nextInt();
 		
 		/*
 		int numberBase = 6; 
